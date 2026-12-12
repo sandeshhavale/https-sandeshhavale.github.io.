@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandesh Havale | AI Engineer</title>
+<meta name="description" content="Portfolio of Sandesh Havale, a junior AI engineer in Pune building RAG chatbots, LLM-powered tools and computer vision systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   THEME: change colours here and the whole site updates
+   ===================================================== */
+:root{
+  --bg:#0e1a17;          /* page background */
+  --surface:#14231f;     /* cards and panels */
+  --line:#24382f;        /* borders */
+  --text:#e5eee9;        /* main text */
+  --muted:#93a89d;       /* secondary text */
+  --accent:#34d399;      /* emerald accent (try #3b82f6 for electric blue) */
+  --accent-ink:#052b1f;  /* text on accent buttons */
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;margin-bottom:2rem}
+.wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+section{padding:5.5rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.25rem;border-radius:8px;border:1px solid var(--line);
+  font-weight:600;font-size:.97rem;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:#6ee7b7;border-color:#6ee7b7;color:var(--accent-ink)}
+.btn.disabled{opacity:.45;pointer-events:none}
+
+/* ---------- Navigation (sticky) ---------- */
+header{position:sticky;top:0;z-index:20;background:rgba(14,26,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:700 1.15rem var(--display);text-decoration:none}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:2rem;list-style:none;padding:0}
+.links a{text-decoration:none;color:var(--muted);font-weight:500;padding:.4rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.links a:hover,.links a.active{color:var(--text);border-color:var(--accent)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:.45rem .8rem;font:inherit;cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{padding:5rem 0 4.5rem}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:800;margin-bottom:1rem}
+.role{font:500 1.2rem var(--display);color:var(--accent);margin-bottom:1.25rem}
+.hero p.lead{color:var(--muted);max-width:52ch;margin-bottom:2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* RAG flow panel: the one illustrated moment, mirrors my RAG chatbot project */
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.5rem;font:400 .88rem/1.55 var(--mono)}
+.flow h3{font:600 .95rem var(--display);margin-bottom:1.1rem;color:var(--muted);letter-spacing:0}
+.step{position:relative;padding:0 0 1.15rem 1.6rem;border-left:2px solid var(--line);margin-left:.4rem;opacity:0;animation:in .5s ease forwards}
+.step:last-child{padding-bottom:0;border-color:transparent}
+.step::before{content:"";position:absolute;left:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.step b{display:block;color:var(--text);font-weight:500}
+.step small{color:var(--muted);font-size:.85rem}
+.step:nth-child(2){animation-delay:.25s}.step:nth-child(3){animation-delay:.5s}
+.step:nth-child(4){animation-delay:.75s}.step:nth-child(5){animation-delay:1s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- About ---------- */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem}
+.about p{color:var(--muted);margin-bottom:1rem;max-width:62ch}
+.facts{display:grid;gap:1rem}
+.fact{border-left:2px solid var(--accent);padding-left:1rem}
+.fact h3{font-size:1.05rem;font-weight:600;letter-spacing:0;margin-bottom:.15rem}
+.fact p{margin:0;font-size:.97rem}
+
+/* ---------- Skills ---------- */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem 2.5rem}
+.skills h3{font-size:1.05rem;font-weight:600;letter-spacing:0;margin-bottom:.75rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}
+.chips li{padding:.3rem .75rem;border:1px solid var(--line);border-radius:999px;font-size:.92rem;color:var(--muted);transition:border-color .2s,color .2s}
+.chips li:hover{border-color:var(--accent);color:var(--text)}
+
+/* ---------- Projects ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.75rem;
+  transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card h3{font-size:1.4rem;font-weight:700;margin-bottom:.75rem}
+.card p{color:var(--muted);font-size:.98rem;margin-bottom:1.25rem}
+.card .chips{margin-bottom:1.5rem}
+.card .chips li{font:400 .78rem var(--mono);padding:.2rem .6rem;border-radius:6px}
+.card .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto}
+.card .btn{padding:.55rem 1rem;font-size:.9rem}
+
+/* ---------- Contact ---------- */
+.contact{border-top:1px solid var(--line)}
+.contact p{color:var(--muted);max-width:55ch;margin-bottom:1.75rem}
+.mail{display:inline-block;font:700 clamp(1.3rem,4.5vw,2.4rem) var(--display);text-decoration:none;color:var(--accent);margin-bottom:1.75rem;word-break:break-all}
+.mail:hover{text-decoration:underline;text-underline-offset:6px}
+.contact .cta{margin-bottom:1.5rem}
+.phone{font-size:.97rem}
+
+footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.9rem}
+
+/* ---------- Mobile ---------- */
+@media (max-width:820px){
+  section{padding:4rem 0}
+  .hero .wrap,.about{grid-template-columns:1fr;gap:2.5rem}
+  .menu-btn{display:block}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1rem}
+  .links.open{display:flex}
+  .links a{display:block;padding:.8rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .step{animation:none;opacity:1}
+  .card,.btn{transition:none}
+  .card:hover{transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#top">Sandesh<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Sandesh Havale</h1>
+      <p class="role">AI Engineer</p>
+      <!-- EDIT: your one-paragraph intro -->
+      <p class="lead">I build AI tools that answer questions from real documents, automate research and spot defects in images. I’m a mechanical engineer turned AI engineer, based in Pune and open to entry-level AI, Generative AI and Machine Learning roles.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+
+    <!-- Illustration of how my RAG chatbot answers a question -->
+    <aside class="flow" aria-label="How my RAG chatbot answers a question">
+      <h3>How my RAG chatbot answers</h3>
+      <div class="step"><b>Question</b><small>“What does the report say about tool wear?”</small></div>
+      <div class="step"><b>Chunk and embed</b><small>Documents are split, embedded and stored in ChromaDB</small></div>
+      <div class="step"><b>Retrieve with MMR</b><small>Relevant passages that don’t repeat each other</small></div>
+      <div class="step"><b>Answer with Llama 3.1</b><small>Runs on Ollama, grounded in the retrieved text</small></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <div class="about">
+      <div>
+        <!-- EDIT: your bio -->
+        <p>I studied Mechanical Engineering, then moved into AI through hands-on projects and an internship building computer vision systems. I enjoy turning messy real-world data, from sensor readings to road images to PDFs, into tools people can use.</p>
+        <p>My work covers machine learning, Retrieval-Augmented Generation and LLM-powered automation, with simple FastAPI and Streamlit interfaces on top. I’m looking for an entry-level AI, Generative AI or Machine Learning Engineer role where I can keep building and learning.</p>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <h3>AI Intern, AI Unika Technologies</h3>
+          <p>Sep 2025 to Mar 2026. Built real-time computer vision models for road defect detection and ETL pipelines that cut latency by 20–25%.</p>
+        </div>
+        <div class="fact">
+          <h3>B.E. Mechanical Engineering</h3>
+          <p>Marathwada Mitra Mandal’s College of Engineering, Pune. 2021 to 2024.</p>
+        </div>
+        <div class="fact">
+          <h3>Certifications</h3>
+          <p>Machine Learning with Python (LinkedIn Learning), SQL and Relational Databases 101 (IBM), Python 101 for Data Science.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<!-- EDIT: add or remove <li> items inside any group -->
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Programming</h3>
+        <ul class="chips"><li>Python</li><li>SQL</li><li>R</li></ul></div>
+      <div><h3>Machine learning</h3>
+        <ul class="chips"><li>Scikit-learn</li><li>Random Forest</li><li>Logistic Regression</li><li>Classification</li><li>Model evaluation</li><li>OpenCV</li><li>Computer vision</li></ul></div>
+      <div><h3>Generative AI and LLMs</h3>
+        <ul class="chips"><li>Llama 3.1</li><li>Ollama</li><li>OpenAI API</li><li>Tavily Search API</li></ul></div>
+      <div><h3>RAG and vector search</h3>
+        <ul class="chips"><li>Embeddings</li><li>ChromaDB</li><li>Semantic search</li><li>Document chunking</li><li>MMR</li></ul></div>
+      <div><h3>Backend and data</h3>
+        <ul class="chips"><li>FastAPI</li><li>Streamlit</li><li>Pandas</li><li>NumPy</li><li>ETL pipelines</li><li>Web scraping</li><li>EDA</li></ul></div>
+      <div><h3>Tools</h3>
+        <ul class="chips"><li>Git</li><li>GitHub</li><li>Jupyter</li><li>VS Code</li><li>Matplotlib</li><li>Seaborn</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<!--
+  EDIT each card:
+  - "View Code" href: replace with the exact repository URL, for example https://github.com/sandeshhavale/your-repo
+  - "Live Demo" href: paste a demo URL. While it is "#", the button shows as disabled.
+-->
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3>RAG-Based Document Chatbot</h3>
+        <p>Ask questions about your own documents and get answers grounded in them. It chunks and embeds files into ChromaDB, retrieves passages with MMR, and generates replies with Llama 3.1 through Ollama, served by a FastAPI endpoint.</p>
+        <ul class="chips"><li>Python</li><li>Llama 3.1</li><li>Ollama</li><li>ChromaDB</li><li>FastAPI</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/sandeshhavale" target="_blank" rel="noopener">View Code</a>
+          <a class="btn demo" href="#" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>AI Market Research Agent</h3>
+        <p>Automates company and market research. It searches the web with Tavily, scrapes pages, then uses OpenAI GPT to write a structured analysis of trends, competitors, opportunities and risks, delivered as a PDF report.</p>
+        <ul class="chips"><li>Python</li><li>OpenAI API</li><li>Tavily</li><li>BeautifulSoup</li><li>ReportLab</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/sandeshhavale" target="_blank" rel="noopener">View Code</a>
+          <a class="btn demo" href="#" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Predictive Maintenance AI</h3>
+        <p>Predicts industrial machine failures from sensor data such as temperature, rotational speed, torque and tool wear. A Random Forest model powers a Streamlit dashboard with single and batch CSV predictions.</p>
+        <ul class="chips"><li>Python</li><li>Scikit-learn</li><li>Random Forest</li><li>Streamlit</li><li>Pandas</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/sandeshhavale" target="_blank" rel="noopener">View Code</a>
+          <a class="btn demo" href="#" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I’m open to entry-level AI, Generative AI and Machine Learning roles. Send me a message and I’ll reply soon.</p>
+    <a class="mail" href="mailto:sandeshhavale80@gmail.com">sandeshhavale80@gmail.com</a>
+    <div class="cta">
+      <a class="btn" href="https://github.com/sandeshhavale" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/sandesh-havale" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="phone">Pune, Maharashtra, India · <a href="tel:+917507159020">+91 75071 59020</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Sandesh Havale</div>
+</footer>
+
+<script>
+/* Mobile menu toggle */
+const menuBtn = document.getElementById('menuBtn');
+const links = document.getElementById('links');
+menuBtn.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+links.addEventListener('click', e => {
+  if (e.target.tagName === 'A') { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }
+});
+
+/* Highlight the nav link of the section currently in view */
+const navLinks = [...links.querySelectorAll('a')];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+
+/* Grey out "Live Demo" buttons that have no link yet */
+document.querySelectorAll('.demo').forEach(a => {
+  if (a.getAttribute('href') === '#') {
+    a.classList.add('disabled');
+    a.setAttribute('aria-disabled', 'true');
+    a.setAttribute('tabindex', '-1');
+    a.title = 'Demo link not added yet';
+  }
+});
+
+/* Footer year */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
